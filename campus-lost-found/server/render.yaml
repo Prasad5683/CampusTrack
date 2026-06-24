@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: campus-lost-found-api
+    env: java
+    buildCommand: mvn clean install -DskipTests
+    startCommand: java -jar target/campus-lost-found-1.0.0.jar
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+    healthCheckPath: /actuator/health
